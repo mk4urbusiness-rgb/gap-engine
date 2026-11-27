@@ -1,0 +1,24 @@
+{
+  "name": "gap-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot src/server.ts",
+    "start": "bun src/server.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "scan": "bun scanner/index.ts",
+    "build:scanner": "bun build scanner/index.ts --compile --outfile dist/gap-scan",
+    "sample-data": "bun scripts/make-sample-data.ts",
+    "create-admin": "bun scripts/create-admin.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.126.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^7.0.2"
+  }
+}

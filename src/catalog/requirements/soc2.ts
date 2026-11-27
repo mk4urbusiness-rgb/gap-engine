@@ -1,0 +1,82 @@
+import type { Requirement } from "../../types.ts";
+
+const cc = (ref: string, title: string, category: string): Requirement => ({
+  framework_id: "soc2", ref, title, category, tier: "locked", base: "mandatory",
+});
+
+const add = (ref: string, title: string, category: string): Requirement => ({
+  framework_id: "soc2", ref, title, category, tier: "freely_optional", base: "optional",
+});
+
+/** Titles are short paraphrases of the AICPA Trust Services Criteria, not the criteria text. */
+export const SOC2: Requirement[] = [
+  cc("CC1.1", "Commitment to integrity and ethical values", "Security — Control environment"),
+  cc("CC1.2", "Board independence and oversight of internal control", "Security — Control environment"),
+  cc("CC1.3", "Structures, reporting lines, authorities and responsibilities", "Security — Control environment"),
+  cc("CC1.4", "Attracting, developing and retaining competent individuals", "Security — Control environment"),
+  cc("CC1.5", "Accountability for internal control responsibilities", "Security — Control environment"),
+  cc("CC2.1", "Quality information supports internal control", "Security — Communication and information"),
+  cc("CC2.2", "Internal communication of control objectives and responsibilities", "Security — Communication and information"),
+  cc("CC2.3", "Communication with external parties", "Security — Communication and information"),
+  cc("CC3.1", "Objectives specified clearly enough to identify risks", "Security — Risk assessment"),
+  cc("CC3.2", "Risk identification and analysis", "Security — Risk assessment"),
+  cc("CC3.3", "Consideration of fraud risk", "Security — Risk assessment"),
+  cc("CC3.4", "Identifying and assessing significant changes", "Security — Risk assessment"),
+  cc("CC4.1", "Ongoing and separate evaluations of controls", "Security — Monitoring activities"),
+  cc("CC4.2", "Evaluation and communication of control deficiencies", "Security — Monitoring activities"),
+  cc("CC5.1", "Selection and development of control activities", "Security — Control activities"),
+  cc("CC5.2", "General controls over technology", "Security — Control activities"),
+  cc("CC5.3", "Control activities deployed through policies and procedures", "Security — Control activities"),
+  cc("CC6.1", "Logical access security software, infrastructure and architecture", "Security — Logical and physical access"),
+  cc("CC6.2", "User registration and authorization before access is granted", "Security — Logical and physical access"),
+  cc("CC6.3", "Role-based access modification and removal", "Security — Logical and physical access"),
+  cc("CC6.4", "Restriction of physical access to facilities and assets", "Security — Logical and physical access"),
+  cc("CC6.5", "Discontinuing protections when assets are disposed of", "Security — Logical and physical access"),
+  cc("CC6.6", "Protection against threats from outside system boundaries", "Security — Logical and physical access"),
+  cc("CC6.7", "Restricting transmission, movement and removal of information", "Security — Logical and physical access"),
+  cc("CC6.8", "Preventing or detecting unauthorized or malicious software", "Security — Logical and physical access"),
+  cc("CC7.1", "Detecting configuration changes and new vulnerabilities", "Security — System operations"),
+  cc("CC7.2", "Monitoring system components for anomalies", "Security — System operations"),
+  cc("CC7.3", "Evaluating security events to determine incidents", "Security — System operations"),
+  cc("CC7.4", "Responding to security incidents", "Security — System operations"),
+  cc("CC7.5", "Recovering from security incidents", "Security — System operations"),
+  cc("CC8.1", "Change management over infrastructure, data, software and procedures", "Security — Change management"),
+  cc("CC9.1", "Mitigating risks from business disruption", "Security — Risk mitigation"),
+  cc("CC9.2", "Managing vendor and business partner risk", "Security — Risk mitigation"),
+
+  add("A1.1", "Capacity management to meet availability commitments", "Availability"),
+  add("A1.2", "Environmental protections, backup and recovery infrastructure", "Availability"),
+  add("A1.3", "Testing of recovery plan procedures", "Availability"),
+  add("C1.1", "Identifying and maintaining confidential information", "Confidentiality"),
+  add("C1.2", "Disposing of confidential information", "Confidentiality"),
+  add("PI1.1", "Definitions and specifications of processing", "Processing integrity"),
+  add("PI1.2", "Controls over system inputs", "Processing integrity"),
+  add("PI1.3", "Controls over processing", "Processing integrity"),
+  add("PI1.4", "Controls over outputs", "Processing integrity"),
+  add("PI1.5", "Storage of inputs, in-process items and outputs", "Processing integrity"),
+  add("P1.1", "Notice of privacy practices", "Privacy"),
+  add("P2.1", "Choice and consent", "Privacy"),
+  add("P3.1", "Collection consistent with privacy objectives", "Privacy"),
+  add("P3.2", "Explicit consent where required for collection", "Privacy"),
+  add("P4.1", "Use limited to identified purposes", "Privacy"),
+  add("P4.2", "Retention of personal information", "Privacy"),
+  add("P4.3", "Disposal of personal information", "Privacy"),
+  add("P5.1", "Data subject access to personal information", "Privacy"),
+  add("P5.2", "Correction and amendment of personal information", "Privacy"),
+  add("P6.1", "Disclosure to third parties with consent", "Privacy"),
+  add("P6.2", "Record of authorized disclosures", "Privacy"),
+  add("P6.3", "Record of unauthorized disclosures", "Privacy"),
+  add("P6.4", "Privacy commitments from third parties", "Privacy"),
+  add("P6.5", "Third-party notification of unauthorized disclosures", "Privacy"),
+  add("P6.6", "Notification of breaches to affected parties", "Privacy"),
+  add("P6.7", "Accounting of disclosures to data subjects", "Privacy"),
+  add("P7.1", "Quality of personal information", "Privacy"),
+  add("P8.1", "Inquiries, complaints and disputes", "Privacy"),
+];
+
+export const TSC_CATEGORY_PREFIX: Record<string, string> = {
+  availability: "A1.",
+  confidentiality: "C1.",
+  processing_integrity: "PI1.",
+  privacy: "P",
+};
